@@ -200,6 +200,25 @@ impl Client {
         self.list_query(&q, drive_id, rk.as_deref()).await
     }
 
+    /// Thư mục trong mục "Được chia sẻ với tôi".
+    pub async fn list_shared_with_me(&self) -> Result<Vec<File>, DriveError> {
+        let q = format!("trashed=false and sharedWithMe=true and mimeType='{FOLDER_MIME}'");
+        self.list_query(&q, None, None).await
+    }
+
+    /// Tạo thư mục mới trong `parent_id`.
+    pub async fn create_folder(&self, parent_id: &str, name: &str) -> Result<File, DriveError> {
+        let body = serde_json::json!({"name": name, "mimeType": FOLDER_MIME, "parents": [parent_id]});
+        self.call_json(
+            Method::POST,
+            "/files",
+            &[("supportsAllDrives", "true"), ("fields", &fields())],
+            &[],
+            Some(&body),
+        )
+        .await
+    }
+
     /// Liệt kê toàn bộ cây dưới `root` (không gồm chính `root`).
     pub async fn list_recursive(&self, root: &File) -> Result<Listing, DriveError> {
         let mut out = Listing::default();
