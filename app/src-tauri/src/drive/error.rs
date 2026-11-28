@@ -137,6 +137,10 @@ impl DriveError {
                 DriveError::Api { code: 401, .. } => {
                     "Phiên đăng nhập đã hết hạn, cần đăng nhập lại tài khoản".to_string()
                 }
+                // Refresh token bị thu hồi hoặc hết hạn.
+                DriveError::Api { reason, .. } if reason == "invalid_grant" => {
+                    "Phiên đăng nhập đã hết hạn, cần đăng nhập lại tài khoản".to_string()
+                }
                 DriveError::Api {
                     reason, ..
                 } if reason == "cannotDownloadAbusiveFile" => {
