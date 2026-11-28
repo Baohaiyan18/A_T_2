@@ -25,9 +25,11 @@ serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync", "fs", "io-util"] }
 thiserror = "2"
 rand = "0.9"
+reqwest = { version = "0.13", features = ["json", "query"] }
 
 [dev-dependencies]
 tokio = { version = "1", features = ["test-util"] }
+wiremock = "0.6"
 
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration

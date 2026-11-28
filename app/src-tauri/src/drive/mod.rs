@@ -3,6 +3,7 @@
 //! Phần lớn logic được port từ backend `drive` của rclone
 //! (https://github.com/rclone/rclone, giấy phép MIT). Xem `NOTICE` ở thư mục gốc.
 
+pub mod client;
 pub mod encoding;
 pub mod error;
 pub mod link;
