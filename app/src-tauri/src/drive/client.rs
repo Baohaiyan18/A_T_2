@@ -135,7 +135,7 @@ pub(crate) async fn check(resp: Response) -> Result<Response, DriveError> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use crate::drive::error::ErrorClass;
     use wiremock::matchers::{header, method, path, query_param};
@@ -150,7 +150,7 @@ mod tests {
         }
     }
 
-    fn client(server: &MockServer) -> Client {
+    pub(crate) fn client(server: &MockServer) -> Client {
         let pacer = Pacer::new(Duration::from_millis(1), 100, 10);
         Client::with_options(Arc::new(Fixed), pacer, &server.uri())
     }
