@@ -979,6 +979,7 @@ name = "drive-manager"
 version = "0.1.0"
 dependencies = [
  "base64 0.23.1",
+ "futures-util",
  "keyring",
  "rand 0.9.5",
  "reqwest",
